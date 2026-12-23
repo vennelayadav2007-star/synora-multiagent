@@ -1,0 +1,606 @@
+@import "tailwindcss";
+
+:root {
+  --synora-bg: #F8FAFF;
+  --synora-surface: #FFFFFF;
+  --synora-primary: #648DE5;
+  --synora-primary-hover: #4F78D3;
+  --synora-baby-blue: #E8F0FF;
+  --synora-lavender: #EEE9FF;
+  --synora-mint: #DDF5ED;
+  --synora-teal: #48AFA0;
+  --synora-teal-text: #27766A;
+  --synora-peach: #FFF0E3;
+  --synora-peach-text: #9A5420;
+  --synora-text: #344256;
+  --synora-text-muted: #627084;
+  --synora-border: #E8EDF5;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--synora-bg);
+    color: var(--synora-text);
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Styled flowing gradient ink for SYNORA wordmark and accent headlines */
+.synora-gradient-text {
+  background: linear-gradient(120deg, #3A60C2 0%, #7C5FD4 52%, #2B8C7E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.synora-brand-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, #3A60C2 0%, #7C5FD4 55%, #2B8C7E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rich yet serene SYNORA light-pastel scientific canvas background */
+.synora-canvas-bg {
+  background-color: #F4F7FF;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 6% 4%, rgba(206, 224, 255, 0.78) 0%, transparent 62%),
+    radial-gradient(ellipse 62% 52% at 96% 8%, rgba(226, 214, 255, 0.74) 0%, transparent 60%),
+    radial-gradient(ellipse 58% 50% at 14% 94%, rgba(200, 242, 229, 0.68) 0%, transparent 58%),
+    radial-gradient(ellipse 56% 48% at 92% 92%, rgba(255, 228, 206, 0.58) 0%, transparent 58%),
+    radial-gradient(circle at 52% 48%, rgba(232, 240, 255, 0.42) 0%, transparent 55%),
+    radial-gradient(rgba(100, 141, 229, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed;
+}
+
+/* Soft floating ambient pastel shapes (compositor-only, gentle drift) */
+@keyframes synora-float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0);
+  }
+}
+
+.synora-ambient-orb {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: 0;
+  animation: synora-float-soft 16s ease-in-out infinite;
+}
+
+.synora-ambient-orb-delayed {
+  animation-delay: -8s;
+  animation-duration: 20s;
+}
+
+/* Cute dreamy pastel SYNORA card surfaces (no stark plain white) */
+.synora-card {
+  background: linear-gradient(
+    145deg,
+    rgba(245, 240, 255, 0.91) 0%,
+    rgba(235, 243, 255, 0.89) 55%,
+    rgba(236, 251, 246, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 206, 248, 0.72);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 28px -12px rgba(122, 108, 204, 0.16),
+    0 2px 8px rgba(100, 141, 229, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.synora-card-hover {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.synora-card-hover::before,
+.synora-glow-opt::before,
+nav button::before,
+[role="option"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  background: radial-gradient(
+    180px circle at var(--synora-mx, 50%) var(--synora-my, 50%),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(182, 162, 255, 0.28) 36%,
+    rgba(100, 141, 229, 0.16) 64%,
+    transparent 100%
+  );
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.synora-card-hover > *:not(.absolute),
+.synora-glow-opt > *:not(.absolute),
+nav button > *:not(.absolute),
+[role="option"] > *:not(.absolute) {
+  position: relative;
+  z-index: 1;
+}
+
+.synora-card-hover:hover {
+  transform: translateY(-4px) scale(1.012);
+  border-color: rgba(152, 134, 238, 0.92);
+  box-shadow:
+    0 16px 34px -10px rgba(100, 141, 229, 0.3),
+    0 0 22px rgba(135, 116, 222, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.synora-card-hover:hover::before,
+.synora-glow-opt:hover::before,
+nav button:hover::before,
+[role="option"]:hover::before,
+[data-synora-lit="true"]::before {
+  opacity: 1;
+}
+
+/* Luminous pop-up hover option effect (nav items, Quick Actions, CTAs, dropdown rows) */
+.synora-glow-opt,
+nav button,
+[role="option"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.synora-glow-opt:hover:not(:disabled),
+nav button:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.022);
+  border-color: rgba(160, 142, 240, 0.88);
+  box-shadow:
+    0 12px 26px -8px rgba(100, 141, 229, 0.34),
+    0 0 18px rgba(135, 116, 222, 0.26),
+    0 0 6px rgba(72, 175, 160, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  z-index: 2;
+}
+
+.synora-glow-opt:active:not(:disabled),
+nav button:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.99);
+}
+
+[role="option"]:hover {
+  transform: translateX(3px) scale(1.01);
+  box-shadow:
+    0 6px 16px -6px rgba(100, 141, 229, 0.28),
+    0 0 12px rgba(135, 116, 222, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  z-index: 2;
+}
+
+/* Soft pop-up glow for main workspace action buttons */
+main button:not(:disabled):not(.react-flow__controls-button):not(.synora-glow-opt) {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main button:not(:disabled):not(.react-flow__controls-button):not(.synora-glow-opt):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 22px -8px rgba(100, 141, 229, 0.3),
+    0 0 16px rgba(135, 116, 222, 0.2);
+}
+
+main button:not(:disabled):not(.react-flow__controls-button):not(.synora-glow-opt):active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Subtle stat card glow lift */
+.synora-stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.synora-stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    200px circle at var(--synora-mx, 50%) var(--synora-my, 50%),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(135, 116, 222, 0.16) 45%,
+    transparent 78%
+  );
+  transition: opacity 220ms ease;
+}
+
+.synora-stat-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 16px 32px -12px rgba(100, 141, 229, 0.32),
+    0 0 20px rgba(135, 116, 222, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.synora-stat-card:hover::before {
+  opacity: 1;
+}
+
+/* Custom Theme-Matched SYNORA Cursor (fine pointers only) */
+@media (pointer: fine) {
+  html.synora-custom-cursor,
+  html.synora-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.synora-custom-cursor input[type="text"],
+  html.synora-custom-cursor input[type="search"],
+  html.synora-custom-cursor input[type="number"],
+  html.synora-custom-cursor input[type="email"],
+  html.synora-custom-cursor input[type="url"],
+  html.synora-custom-cursor input[type="password"],
+  html.synora-custom-cursor input[type="tel"],
+  html.synora-custom-cursor textarea,
+  html.synora-custom-cursor [contenteditable="true"],
+  html.synora-custom-cursor [contenteditable=""] {
+    cursor: text !important;
+  }
+}
+
+.synora-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9996;
+  background: radial-gradient(
+    circle,
+    rgba(135, 116, 222, 0.24) 0%,
+    rgba(100, 141, 229, 0.16) 36%,
+    rgba(72, 175, 160, 0.1) 62%,
+    transparent 74%
+  );
+  filter: blur(10px);
+  transition: opacity 220ms ease, width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.synora-cursor-aura[data-mode="interactive"] {
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(135, 116, 222, 0.34) 28%,
+    rgba(100, 141, 229, 0.22) 55%,
+    rgba(72, 175, 160, 0.14) 72%,
+    transparent 82%
+  );
+}
+
+.synora-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+.synora-cursor-ring-inner {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(124, 95, 212, 0.58);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(135, 116, 222, 0.08) 70%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px rgba(100, 141, 229, 0.26),
+    inset 0 0 8px rgba(255, 255, 255, 0.45);
+  animation: synora-orbit-spin 8s linear infinite;
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.synora-cursor-ring[data-mode="interactive"] .synora-cursor-ring-inner {
+  width: 50px;
+  height: 50px;
+  border-color: rgba(100, 141, 229, 0.9);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(135, 116, 222, 0.18) 65%,
+    rgba(72, 175, 160, 0.14) 100%
+  );
+  box-shadow:
+    0 0 22px rgba(135, 116, 222, 0.46),
+    0 0 10px rgba(72, 175, 160, 0.32),
+    inset 0 0 12px rgba(255, 255, 255, 0.72);
+  animation-duration: 4.5s;
+}
+
+.synora-cursor-ring[data-pressed="true"] .synora-cursor-ring-inner {
+  width: 26px;
+  height: 26px;
+  border-color: #48AFA0;
+  box-shadow:
+    0 0 20px rgba(72, 175, 160, 0.55),
+    0 0 8px rgba(135, 116, 222, 0.4);
+}
+
+.synora-cursor-sat {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  border: 1px solid #FFFFFF;
+}
+
+.synora-cursor-sat-a {
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #648DE5;
+  box-shadow: 0 0 8px rgba(100, 141, 229, 0.9);
+}
+
+.synora-cursor-sat-b {
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #48AFA0;
+  box-shadow: 0 0 8px rgba(72, 175, 160, 0.9);
+}
+
+.synora-cursor-core {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 150ms ease;
+  will-change: transform, opacity;
+}
+
+.synora-cursor-core-inner {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 6px rgba(135, 116, 222, 0.65));
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+}
+
+.synora-cursor-core[data-mode="interactive"] .synora-cursor-core-inner {
+  transform: scale(1.28) rotate(22.5deg);
+  filter: drop-shadow(0 0 10px rgba(100, 141, 229, 0.85)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+}
+
+.synora-cursor-core[data-pressed="true"] .synora-cursor-core-inner {
+  transform: scale(0.78) rotate(45deg);
+}
+
+@keyframes synora-cursor-ripple-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.synora-cursor-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(135, 116, 222, 0.75);
+  box-shadow: 0 0 14px rgba(100, 141, 229, 0.45);
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35);
+}
+
+.synora-cursor-ripple.synora-ripple-active {
+  animation: synora-cursor-ripple-burst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Orbital animations for logo & loading screen */
+@keyframes synora-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes synora-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes synora-soft-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes synora-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.synora-orbit {
+  transform-origin: center;
+  animation: synora-orbit-spin 12s linear infinite;
+}
+
+.synora-orbit-slow {
+  transform-origin: center;
+  animation: synora-orbit-reverse 18s linear infinite;
+}
+
+.synora-breathe {
+  animation: synora-soft-breathe 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synora-orbit,
+  .synora-orbit-slow,
+  .synora-breathe,
+  .synora-ambient-orb,
+  .synora-cursor-ring-inner,
+  .react-flow__edge-path.animated {
+    animation: none !important;
+  }
+  .synora-card-hover:hover,
+  .synora-glow-opt:hover:not(:disabled),
+  nav button:hover:not(:disabled),
+  main button:not(:disabled):not(.react-flow__controls-button):hover,
+  .synora-stat-card:hover,
+  [role="option"]:hover {
+    transform: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .synora-cursor-aura,
+  .synora-cursor-ring,
+  .synora-cursor-core,
+  .synora-cursor-ripple {
+    display: none !important;
+  }
+}
+
+/* React Flow Light Pastel Theme Polish */
+.react-flow__controls {
+  border: 1px solid #E8EDF5 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px -4px rgba(52, 66, 86, 0.08) !important;
+}
+
+.react-flow__controls-button {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E8EDF5 !important;
+  color: #344256 !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: #E8F0FF !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__edge-path.animated {
+  stroke-dasharray: 6 6;
+  animation: synora-dash-flow 1.2s linear infinite;
+}
+
+/* Gentle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCE4F2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C3D1EA;
+}

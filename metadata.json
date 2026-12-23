@@ -1,0 +1,6 @@
+{
+  "name": "SYNORA",
+  "description": "AI-Powered Scientific Research Automation and Multi-Agent Collaboration Platform. Research Smarter. Discover Better.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
